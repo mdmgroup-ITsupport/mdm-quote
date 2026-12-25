@@ -494,6 +494,11 @@ body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .banner{margin:12p
 body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .panel{margin:0 12px 30px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .wsum{gap:10px;margin:14px 0}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st{padding:12px;gap:10px;border-radius:18px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st i{width:36px;height:36px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st i svg{width:18px;height:18px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st strong{font-size:19px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st span{font-size:12.5px}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .st small{display:block;font-size:11.5px;line-height:1.2}
 body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card .th,body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card[data-cat] .th{padding:20px 0 0 14px;width:auto}body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card .th svg{width:60px;height:60px;margin:0;padding:7px 6px 0}
 }
+@media screen{
+body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card .th svg.em,body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card[data-cat] .th svg.em{width:76px;height:76px;padding:0;background:none;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(20,42,87,.28);animation:none}
+body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card:hover .th svg.em{animation:none;box-shadow:0 0 0 3px #fff,0 0 0 4.5px #e3c47c,0 10px 24px rgba(20,42,87,.34)}
+}
+@media screen and (max-width:900px){body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card .th svg.em,body:is([data-v=home],[data-v=ed],[data-v=pw],[data-v=users]) .card[data-cat] .th svg.em{width:62px;height:62px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -874,12 +879,14 @@ const IC={
  search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')
 };
 function thumb(cat){
-  const face=(y,x=50)=>`<g stroke="none"><circle cx="${x-9}" cy="${y}" r="3" fill="#17305f"/><circle cx="${x+9}" cy="${y}" r="3" fill="#17305f"/><circle cx="${x-15}" cy="${y+6}" r="3.4" fill="#ff9dbb"/><circle cx="${x+15}" cy="${y+6}" r="3.4" fill="#ff9dbb"/></g><path d="M${x-5} ${y+4}q5 6 10 0" fill="none" stroke-width="2.6"/>`;
-  const wrap=x=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g stroke="#17305f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${x}</g></svg>`;
-  if(cat==='consult')return wrap(`<path d="M38 40v-8q0-6 6-6h12q6 0 6 6v8" fill="none" stroke-width="5"/><rect x="14" y="40" width="72" height="50" rx="10" fill="#ffb84d"/><path d="M14 54h72" fill="none"/><rect x="44" y="49" width="12" height="10" rx="3" fill="#fff"/>${face(70)}`);
-  if(cat==='condo'){let w='';for(let r=0;r<2;r++)for(let c=0;c<3;c++)w+=`<rect x="${31+c*14}" y="${26+r*13}" width="9" height="8" rx="2" fill="#9bd2ff" stroke-width="2.2"/>`;
-    return wrap(`<rect x="24" y="18" width="52" height="82" rx="4" fill="#fff"/><rect x="19" y="10" width="62" height="11" rx="5" fill="#4b9cf0"/>${w}${face(62)}<path d="M42 100V86q0-7 8-7t8 7v14z" fill="#ffd04d"/>`)}
-  return wrap(`<rect x="66" y="22" width="10" height="20" fill="#ffd04d"/><rect x="18" y="48" width="64" height="52" fill="#fffaf0"/><path d="M8 52L50 16l42 36z" fill="#ff8fae"/>${face(62)}<path d="M42 100V86q0-7 8-7t8 7v14z" fill="#4b9cf0"/>`)}
+  /* ตราสัญลักษณ์ทองบนพื้นกรมท่า */
+  const G='url(#eg)',D='url(#ed)',win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#15295a"/>`;
+  const wrap=x=>`<svg class="em" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#e6c679"/><stop offset="1" stop-color="#b98a2e"/></linearGradient><linearGradient id="ed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b25c"/><stop offset="1" stop-color="#94691b"/></linearGradient><radialGradient id="eb" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#34579f"/><stop offset=".55" stop-color="#1b3470"/><stop offset="1" stop-color="#0e1c42"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="${G}"/><circle cx="50" cy="50" r="46.5" fill="url(#eb)"/><circle cx="50" cy="50" r="42.5" fill="none" stroke="${G}" stroke-width=".9"/>${x}</svg>`;
+  const base=`<path d="M22 72.5h56" stroke="${G}" stroke-width="1.8" stroke-linecap="round"/><path d="M36 77h28" stroke="${G}" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>`;
+  if(cat==='consult')return wrap(`<path d="M42 39v-4.5q0-3.5 3.5-3.5h9q3.5 0 3.5 3.5V39" fill="none" stroke="${G}" stroke-width="3"/><path d="M27 39h46q2.5 0 2.5 2.5V53L50 60 24.500 53V41.500Q24.500 39 27 39z" fill="${G}"/><path d="M24.500 55.500L50 62.500l25.500-7V67q0 2.500-2.500 2.500H27q-2.500 0-2.500-2.500z" fill="${D}"/><path d="M50 54l1.700 3.600 3.900.5-2.900 2.700.8 3.900-3.500-1.900-3.500 1.900.8-3.900-2.900-2.700 3.900-.5z" fill="#fff3cf" stroke="#15295a" stroke-width="1"/>`);
+  if(cat==='condo'){let w='';for(let r=0;r<8;r++)w+=win(43,30+r*4.7,5.600,2.500)+win(51.400,30+r*4.700,5.600,2.500);for(let r=0;r<5;r++)w+=win(28.500,46+r*4.900,6.500,2.300)+win(65.500,41+r*5,6.500,2.300);
+    return wrap(`<path d="M25 72V42.500l13-4V72z" fill="${D}"/><path d="M62 72V34l13 4.500V72z" fill="${D}"/><path d="M40 72V26.500L50 20l10 6.500V72z" fill="${G}"/><path d="M50 20v-6" stroke="${G}" stroke-width="1.400" stroke-linecap="round"/>${w}${base}`)}
+  return wrap(`<path d="M63 34v-7h5.500v11.500" fill="${D}"/><path d="M50 23L20.500 46l2.600 3.300L50 28.500l26.900 20.800 2.600-3.300z" fill="${G}"/><path d="M28 48.500L50 31.500l22 17V72H28z" fill="${D}"/><path d="M36 72V46.500l14-10.800 14 10.800V72z" fill="${G}"/><path d="M45.500 72V58.500q0-4.500 4.500-4.500t4.500 4.500V72z" fill="#15295a"/><circle cx="50" cy="45.500" r="3.200" fill="#15295a"/>${win(30.300,54,3.700,6)}${win(66,54,3.700,6)}${win(39,58,3.800,6)}${win(57.200,58,3.800,6)}${base}`)}
 function hydrate(root){(root||document).querySelectorAll('[data-ic]').forEach(e=>{if(!e.firstChild||e.dataset.done!=='1'){e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]||'');e.dataset.done='1'}})}
 /* sent info + excel report */
 function showSent(){if(!cur)return;$('schedbox').style.display=cur.cat==='consult'?'':'none';$('sentbox').style.display=cur.status==='sent'?'':'none';if(!$('edhire').contains(document.activeElement))$('edhire').innerHTML=hireBox(cur);$('sentby').textContent=sender(cur)?'ผู้ส่ง: '+sender(cur):'';$('mkby').textContent=[cur.by&&'ผู้สร้าง: '+cur.by,cur.edBy&&'แก้ไขล่าสุด: '+cur.edBy].filter(Boolean).join(' · ')}
@@ -1146,7 +1153,7 @@ $('shx').onclick=()=>$('shdlg').classList.remove('on');
 
 $('hist').addEventListener('toggle',()=>{if($('hist').open)loadHist()});
 $('acts').addEventListener('toggle',()=>{if($('acts').open)loadActs()});
-$('lver').textContent='เวอร์ชัน 25 ธ.ค. 2569 (9) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
+$('lver').textContent='เวอร์ชัน 25 ธ.ค. 2569 (10) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
 /* ติดตั้งแอป */
 let instEv=null;
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
