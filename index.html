@@ -307,6 +307,18 @@ body.installed .inst{display:none}
 }
 @media screen and (max-width:900px){.tp{order:-1;grid-column:1/-1;margin:0;justify-self:end}}
 @media screen{.ui input[readonly]{background:#eef2f7;color:var(--mut)}}
+@media screen{
+.hire{margin:0 0 10px;padding:9px 11px;border:2px dashed #9dbbe4;border-radius:14px;cursor:default}
+.hire label{margin:0;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.hire input[type=checkbox]{width:20px;height:20px;padding:0;margin:0;flex:none;accent-color:#127a41}
+.hire .hs{display:flex;gap:8px;align-items:center;margin-top:8px;cursor:default;flex-wrap:wrap}.hire .hs input{flex:1 1 140px;width:auto;padding:6px 10px;min-height:0}
+.hire.on{border:2px solid var(--ink);background:#d5f7e6}.hire.miss .hs input{border-color:#d9483b}
+.hire .hw{font-size:12.5px;color:#b3261e;margin-top:5px}
+.badge.win{background:var(--sun);color:var(--ink)}
+.ui .hire{margin-top:10px;background:#fff}.ui .hire.on{background:#d5f7e6}
+.wsum{margin:4px 0 0;font-family:var(--fun);font-weight:700;color:var(--ink)}
+}
+@media screen{.card .top{flex-wrap:wrap}.badge{white-space:nowrap}.card .top .mut{white-space:nowrap}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -355,16 +367,16 @@ window.APP_CONFIG={url:"https://dkbakncdpuqxcbppvpop.supabase.co",key:"sb_publis
   <header class="banner"><img class="bn-girl" data-girl alt=""><div class="bub"><h1>ใบเสนอราคา MDM</h1><div>วันนี้จะทำใบเสนอราคาให้โครงการไหนดี?</div></div><div class="tp"><button class="inst" type="button"><i data-ic="dl"></i>ติดตั้งแอป</button><div class="userpill" id="ubar"></div></div></header>
   <section class="panel">
    <div class="tools"><div class="search"><i data-ic="search"></i><input id="hq" placeholder="ค้นหา ชื่อโครงการ / เลขที่เอกสาร"></div>
-    <select id="hs"><option value="">ทุกสถานะ</option><option value="sent">ส่งแล้ว</option><option value="draft">ร่าง</option></select>
+    <select id="hs"><option value="">ทุกสถานะ</option><option value="sent">ส่งแล้ว</option><option value="won">ได้รับการจัดจ้างแล้ว</option><option value="wait">ส่งแล้ว รอผล</option><option value="draft">ร่าง</option></select>
     <button class="btnp" id="newV"><i data-ic="plus"></i>ใบเสนอราคาหมู่บ้าน</button><button class="btnp" id="newC"><i data-ic="plus"></i>ใบเสนอราคาคอนโด</button><button class="btnp" id="newK"><i data-ic="plus"></i>ใบเสนอราคาที่ปรึกษา</button></div>
    <div id="mig"></div>
    <details id="rpt" class="rpt" open><summary><span class="xl-ic">X</span>รายงานการส่งเอกสาร (Excel)<i class="chev" data-ic="chev"></i></summary>
     <div class="rbody"><div class="row"><div><label><i data-ic="cal"></i>วันที่ส่ง ตั้งแต่</label><input type="date" id="rf"></div><div><label><i data-ic="cal"></i>ถึง</label><input type="date" id="rt"></div></div>
-    <div class="row"><div><label>สถานะ</label><select id="rs"><option value="sent" selected>ส่งแล้ว</option><option value="">ทั้งหมด</option><option value="draft">ร่าง</option></select></div><div><label>ประเภท</label><select id="rc"><option value="">ทั้งหมด</option><option value="village">หมู่บ้าน</option><option value="condo">คอนโด</option><option value="consult">ที่ปรึกษาโครงการ</option></select></div></div>
+    <div class="row"><div><label>สถานะ</label><select id="rs"><option value="sent" selected>ส่งแล้ว</option><option value="won">ได้รับการจัดจ้างแล้ว</option><option value="wait">ส่งแล้ว รอผล</option><option value="">ทั้งหมด</option><option value="draft">ร่าง</option></select></div><div><label>ประเภท</label><select id="rc"><option value="">ทั้งหมด</option><option value="village">หมู่บ้าน</option><option value="condo">คอนโด</option><option value="consult">ที่ปรึกษาโครงการ</option></select></div></div>
     <div id="rcnt" class="mut" style="margin:10px 0 4px"></div>
     <div class="btns"><button class="btnp" id="xl"><i data-ic="dl"></i>ดาวน์โหลด Excel</button><button class="btnp" id="xlp"><i data-ic="dl"></i>ดาวน์โหลด PDF</button></div>
     <div class="btns"><button class="btnp btnl" id="lnpdf"><i data-ic="send"></i>ส่ง PDF เข้า LINE</button><button class="btnp btnl" id="lnxls"><i data-ic="send"></i>ส่ง Excel เข้า LINE</button><button class="btnp btnl" id="lntxt"><i data-ic="send"></i>ส่งข้อความสรุปเข้า LINE</button></div></div></details>
-   <div class="tabs" id="tabs"></div><div id="cards"></div>
+   <div class="tabs" id="tabs"></div><div class="wsum" id="wsum"></div><div id="cards"></div>
    <details id="acts" class="bkw"><summary><i data-ic="clock"></i>กิจกรรมล่าสุดของทุกคน</summary><div id="actlist"></div></details>
    <details id="bkw" class="bkw"><summary><i data-ic="db"></i>สำรอง / ย้ายข้อมูล</summary><textarea id="bk" rows="3" placeholder="วางข้อมูลสำรองที่นี่เพื่อนำเข้า"></textarea><div class="btns" style="margin-top:6px"><button id="exp">คัดลอกข้อมูลทั้งหมด</button><button id="imp">นำเข้า</button></div></details>
   </section></main></div>
@@ -374,7 +386,7 @@ window.APP_CONFIG={url:"https://dkbakncdpuqxcbppvpop.supabase.co",key:"sb_publis
   <h2>ข้อมูลเอกสาร</h2><div class="mut" id="mkby"></div>
   <div class="row"><div><label>หมวดหมู่</label><select id="cat"><option value="village">🏘️ หมู่บ้าน</option><option value="condo">🏢 คอนโด</option><option value="consult">🧑‍💼 ที่ปรึกษาโครงการ</option></select></div>
   <div><label>สถานะ</label><select id="status"><option value="draft">ร่าง</option><option value="sent">ส่งแล้ว</option></select></div></div>
-  <div id="sentbox" style="display:none"><div class="row"><div><label>วันที่ส่ง</label><input type="date" id="sentDate"></div><div><label>ส่งที่ไหน / ช่องทาง</label><input id="sentTo" placeholder="เช่น อีเมล, ไลน์, ยื่นที่สำนักงานนิติ"></div></div><div class="mut" id="sentby"></div></div>
+  <div id="sentbox" style="display:none"><div class="row"><div><label>วันที่ส่ง</label><input type="date" id="sentDate"></div><div><label>ส่งที่ไหน / ช่องทาง</label><input id="sentTo" placeholder="เช่น อีเมล, ไลน์, ยื่นที่สำนักงานนิติ"></div></div><div class="mut" id="sentby"></div><div id="edhire"></div></div>
   <label>ชื่อโครงการ</label>
   <input id="project" placeholder="เช่น มัณฑนา 2 บางนา กม.7 / ชื่อคอนโด">
   <div class="row">
@@ -447,21 +459,25 @@ function totals(q){const sub=q.items.reduce((a,i)=>a+lineAmt(i),0);const vat=Mat
 
 let filter='all';
 const CAT={village:{n:'หมู่บ้าน',i:'🏘️'},condo:{n:'คอนโด',i:'🏢'},consult:{n:'ที่ปรึกษาโครงการ',i:'🧑‍💼'}};
-const card=q=>`<div class="card" data-id="${q.id}" data-cat="${q.cat}"><div class="th">${thumb(q.cat)}</div><div class="cb"><div class="top"><span class="badge ${q.status==='sent'?'ok':''}">${q.status==='sent'?'ส่งแล้ว':'ร่าง'}</span><span class="mut">${esc(q.docNo)}</span></div><b>${esc(q.project||'(ยังไม่ระบุโครงการ)')}</b><div class="mut">${be(q.date)}</div>${q.by?`<div class="mut">ผู้สร้าง: ${esc(q.by)}</div>`:''}${sender(q)?`<div class="mut">ผู้ส่ง: ${esc(sender(q))}</div>`:''}<div class="amt">${fmt(totals(q).tot)} บาท/เดือน</div><div class="ac"><button data-a="open">${IC.edit}เปิด/แก้ไข</button><button data-a="dup">${IC.copy}ทำสำเนา</button><button data-a="del">${IC.trash}ลบ</button></div></div></div>`;
+const card=q=>`<div class="card" data-id="${q.id}" data-cat="${q.cat}"><div class="th">${thumb(q.cat)}</div><div class="cb"><div class="top"><span class="badge ${q.status==='sent'?'ok':''}">${q.status==='sent'?'ส่งแล้ว':'ร่าง'}</span>${won(q)?'<span class="badge win">ได้งานแล้ว</span>':''}<span class="mut" style="margin-left:auto">${esc(q.docNo)}</span></div><b>${esc(q.project||'(ยังไม่ระบุโครงการ)')}</b><div class="mut">${be(q.date)}</div>${q.by?`<div class="mut">ผู้สร้าง: ${esc(q.by)}</div>`:''}${sender(q)?`<div class="mut">ผู้ส่ง: ${esc(sender(q))}</div>`:''}<div class="amt">${fmt(totals(q).tot)} บาท/เดือน</div>${hireBox(q)}<div class="ac"><button data-a="open">${IC.edit}เปิด/แก้ไข</button><button data-a="dup">${IC.copy}ทำสำเนา</button><button data-a="del">${IC.trash}ลบ</button></div></div></div>`;
+let hirePend=false;
+const hireBusy=()=>{const a=document.activeElement;return !!(a&&a.matches&&a.matches('#cards input[type=date]'))};
 function renderHome(){
+  if(hireBusy()){hirePend=true;return}
   if(mode==='db'&&!loaded){$('cards').innerHTML='<div class="empty">กำลังโหลดข้อมูล…</div>';return}
   const k=$('hq').value.trim().toLowerCase();
-  const hs=$('hs').value;const all=Q.filter(q=>(!k||(q.project+' '+q.docNo).toLowerCase().includes(k))&&(!hs||q.status===hs));
+  const hs=$('hs').value;const all=Q.filter(q=>(!k||(q.project+' '+q.docNo).toLowerCase().includes(k))&&stOk(q,hs));
   const cnt=c=>all.filter(q=>q.cat===c).length;
   $('tabs').innerHTML=[['all','ทั้งหมด',all.length],['village',IC.home+'หมู่บ้าน',cnt('village')],['condo',IC.layers+'คอนโด',cnt('condo')],['consult',IC.user+'ที่ปรึกษา',cnt('consult')]].map(([v,l,n])=>`<button class="tab ${filter===v?'on':''}" data-f="${v}">${l} (${n})</button>`).join('');
   const cats=filter==='all'?['village','condo','consult']:[filter];
   $('cards').innerHTML=cats.map(c=>{const r=all.filter(q=>q.cat===c).sort((a,b)=>b.upd-a.upd);
     return `<h2 class="gh">${c==='condo'?IC.layers:c==='consult'?IC.user:IC.home} ใบเสนอราคา${CAT[c].n} (${r.length})</h2>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:'<div class="empty">ยังไม่มีเอกสาร</div>')}).join('');
+  const sn=all.filter(q=>q.status==='sent'),wn=sn.filter(won);$('wsum').textContent=sn.length?'ส่งแล้ว '+sn.length+' ใบ · ได้รับการจัดจ้าง '+wn.length+' ใบ'+(wn.length?' รวม '+fmt(wn.reduce((a,q)=>a+totals(q).tot,0))+' บาท/เดือน':''):'';
   renderUbar();renderMig();rptUpd();
 }
 function openQ(q){cur=q;setView('ed');fillForm();window.scrollTo(0,0)}
 function goHome(){flushAll();cur=null;setView('home');renderHome()}
-function dupQ(q){const c=JSON.parse(JSON.stringify(q));c.id=Date.now()+'';c.date=today();c.docNo=nextNo(c.date);c.status='draft';c.upd=Date.now();c.by=SESS?SESS.name:'';['sentBy','sentDate','sentTo','edBy'].forEach(k=>delete c[k]);Q.push(c);persist(c);logAct('ทำสำเนา',c);return c}
+function dupQ(q){const c=JSON.parse(JSON.stringify(q));c.id=Date.now()+'';c.date=today();c.docNo=nextNo(c.date);c.status='draft';c.upd=Date.now();c.by=SESS?SESS.name:'';['sentBy','sentDate','sentTo','edBy','hired','hireStart'].forEach(k=>delete c[k]);Q.push(c);persist(c);logAct('ทำสำเนา',c);return c}
 const WQ={};
 function persist(q){if(mode!=='db'){save();return}const e=WQ[q.id]=WQ[q.id]||{p:Promise.resolve()};clearTimeout(e.t);e.q=q;e.t=setTimeout(()=>flush(q.id),700)}
 function flush(id){const e=WQ[id];if(!e||!e.q)return Promise.resolve();clearTimeout(e.t);const q=e.q;e.q=null;e.p=e.p.then(()=>DB.doc('quotes/'+id).set(JSON.parse(JSON.stringify(q)))).catch(err=>toast('บันทึกไม่สำเร็จ ('+((err&&err.code)||'error')+')'));return e.p}
@@ -482,6 +498,12 @@ function fillForm(){
 }
 /* by = ผู้สร้าง (ไม่เปลี่ยนเมื่อคนอื่นแก้), edBy = ผู้แก้ไขล่าสุด, sentBy = คนที่เปลี่ยนสถานะเป็นส่งแล้ว */
 function stamp(q){if(!SESS)return;if(!q.by)q.by=SESS.name;q.edBy=SESS.name}
+/* hired = ได้รับการจัดจ้างแล้ว (นับเฉพาะใบที่ส่งแล้ว), hireStart = วันที่เริ่มงาน */
+const won=q=>q.status==='sent'&&!!q.hired;
+const stOk=(q,v)=>!v||(v==='won'?won(q):v==='wait'?q.status==='sent'&&!q.hired:q.status===v);
+const hireBox=q=>q.status!=='sent'?'':`<div class="hire${q.hired?' on':''}${q.hired&&!q.hireStart?' miss':''}"><label><input type="checkbox" data-h="hired" ${q.hired?'checked':''}>ได้รับการจัดจ้างแล้ว</label>${q.hired?`<label class="hs">วันที่เริ่มงาน<input type="date" data-h="hireStart" value="${esc(q.hireStart||'')}"></label>${q.hireStart?'':'<div class="hw">ยังไม่ได้ใส่วันที่เริ่มงาน</div>'}`:''}</div>`;
+function setHire(q,k,v){if(k==='hireStart'&&(q.hireStart||'')===v)return false;q[k]=v;stamp(q);persist(q);
+  logAct(k==='hired'?(v?'ทำเครื่องหมายว่าได้รับการจัดจ้างแล้ว':'ยกเลิกเครื่องหมายได้รับการจัดจ้าง'):'ใส่วันที่เริ่มงาน '+(be(v)||'-'),q);return true}
 const sender=q=>q.status==='sent'?(q.sentBy||q.by||''):'';
 function touch(){cur.upd=Date.now();stamp(cur);showSent();if(!LE[cur.id]||Date.now()-LE[cur.id]>600000){LE[cur.id]=Date.now();logAct('แก้ไขเอกสาร',cur)}persist(cur);renderPreview()}
 
@@ -683,15 +705,15 @@ function thumb(cat){
   return wrap(`<rect x="66" y="22" width="10" height="20" fill="#ffd04d"/><rect x="18" y="48" width="64" height="52" fill="#fffaf0"/><path d="M8 52L50 16l42 36z" fill="#ff8fae"/>${face(62)}<path d="M42 100V86q0-7 8-7t8 7v14z" fill="#4b9cf0"/>`)}
 function hydrate(root){(root||document).querySelectorAll('[data-ic]').forEach(e=>{if(!e.firstChild||e.dataset.done!=='1'){e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]||'');e.dataset.done='1'}})}
 /* sent info + excel report */
-function showSent(){if(!cur)return;$('schedbox').style.display=cur.cat==='consult'?'':'none';$('sentbox').style.display=cur.status==='sent'?'':'none';$('sentby').textContent=sender(cur)?'ผู้ส่ง: '+sender(cur):'';$('mkby').textContent=[cur.by&&'ผู้สร้าง: '+cur.by,cur.edBy&&'แก้ไขล่าสุด: '+cur.edBy].filter(Boolean).join(' · ')}
+function showSent(){if(!cur)return;$('schedbox').style.display=cur.cat==='consult'?'':'none';$('sentbox').style.display=cur.status==='sent'?'':'none';if(!$('edhire').contains(document.activeElement))$('edhire').innerHTML=hireBox(cur);$('sentby').textContent=sender(cur)?'ผู้ส่ง: '+sender(cur):'';$('mkby').textContent=[cur.by&&'ผู้สร้าง: '+cur.by,cur.edBy&&'แก้ไขล่าสุด: '+cur.edBy].filter(Boolean).join(' · ')}
 function rptRows(){
   const f=$('rf').value,t=$('rt').value,st=$('rs').value,ct=$('rc').value;
-  return Q.filter(q=>(!st||q.status===st)&&(!ct||q.cat===ct)).map(q=>({q,sd:q.sentDate||(q.status==='sent'?q.date:'')}))
+  return Q.filter(q=>stOk(q,st)&&(!ct||q.cat===ct)).map(q=>({q,sd:q.sentDate||(q.status==='sent'?q.date:'')}))
    .filter(r=>(!f||(r.sd&&r.sd>=f))&&(!t||(r.sd&&r.sd<=t)))
    .sort((a,b)=>(a.sd||'').localeCompare(b.sd||'')||String(a.q.docNo).localeCompare(String(b.q.docNo)))}
 function rptUpd(){const r=rptRows();$('rcnt').textContent=r.length+' รายการ · รวม '+fmt(r.reduce((a,x)=>a+totals(x.q).tot,0))+' บาท/เดือน'}
-const XH=['ลำดับ','เลขที่เอกสาร','ประเภท','ชื่อโครงการ (ส่งให้)','วันที่เอกสาร','วันที่ส่ง','ผู้ส่ง','ช่องทาง/สถานที่ส่ง','สถานะ','ยอดเสนอ (ก่อน VAT)','หัก ณ ที่จ่าย 3%','VAT 7%','ยอดสุทธิ'];
-const XW=[7,15,10,36,13,13,18,26,10,16,15,13,15];
+const XH=['ลำดับ','เลขที่เอกสาร','ประเภท','ชื่อโครงการ (ส่งให้)','วันที่เอกสาร','วันที่ส่ง','ผู้ส่ง','ช่องทาง/สถานที่ส่ง','สถานะ','ยอดเสนอ (ก่อน VAT)','หัก ณ ที่จ่าย 3%','VAT 7%','ยอดสุทธิ','ได้รับการจัดจ้าง','วันที่เริ่มงาน'];
+const XW=[7,15,10,36,13,13,18,26,10,16,15,13,15,16,14];
 function colL(i){return String.fromCharCode(65+i)}
 function makeXlsx(rows){
   const cs=(r,i,v,st)=>`<c r="${colL(i)}${r}" t="inlineStr"${st?` s="${st}"`:''}><is><t xml:space="preserve">${X(v)}</t></is></c>`;
@@ -699,9 +721,9 @@ function makeXlsx(rows){
   let x=`<row r="1" ht="22" customHeight="1">${XH.map((h,i)=>cs(1,i,h,1)).join('')}</row>`;
   let sB=0,sW=0,sV=0,sT=0;
   rows.forEach((o,k)=>{const q=o.q,t=totals(q),r=k+2;sB+=t.sub;sW+=t.wht;sV+=t.vat;sT+=t.tot;
-    x+=`<row r="${r}">${cn(r,0,k+1,0)}${cs(r,1,q.docNo||'')}${cs(r,2,q.cat==='condo'?'คอนโด':q.cat==='consult'?'ที่ปรึกษาโครงการ':'หมู่บ้าน')}${cs(r,3,q.project||'')}${cs(r,4,be(q.date))}${cs(r,5,be(o.sd))}${cs(r,6,sender(q))}${cs(r,7,q.sentTo||'')}${cs(r,8,q.status==='sent'?'ส่งแล้ว':'ร่าง')}${cn(r,9,t.sub)}${cn(r,10,t.wht)}${cn(r,11,t.vat)}${cn(r,12,t.tot)}</row>`});
+    x+=`<row r="${r}">${cn(r,0,k+1,0)}${cs(r,1,q.docNo||'')}${cs(r,2,q.cat==='condo'?'คอนโด':q.cat==='consult'?'ที่ปรึกษาโครงการ':'หมู่บ้าน')}${cs(r,3,q.project||'')}${cs(r,4,be(q.date))}${cs(r,5,be(o.sd))}${cs(r,6,sender(q))}${cs(r,7,q.sentTo||'')}${cs(r,8,q.status==='sent'?'ส่งแล้ว':'ร่าง')}${cn(r,9,t.sub)}${cn(r,10,t.wht)}${cn(r,11,t.vat)}${cn(r,12,t.tot)}${cs(r,13,won(q)?'จัดจ้างแล้ว':q.status==='sent'?'รอผล':'')}${cs(r,14,won(q)?be(q.hireStart):'')}</row>`});
   const e=rows.length+2;
-  x+=`<row r="${e}">${cs(e,8,'รวม',3)}${cn(e,9,sB,4)}${cn(e,10,sW,4)}${cn(e,11,sV,4)}${cn(e,12,sT,4)}</row>`;
+  x+=`<row r="${e}">${cs(e,8,'รวม',3)}${cn(e,9,sB,4)}${cn(e,10,sW,4)}${cn(e,11,sV,4)}${cn(e,12,sT,4)}${cs(e,13,'จัดจ้าง '+rows.filter(o=>won(o.q)).length+' ใบ',3)}</row>`;
   const M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const z=new JSZip();
   z.file('[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
@@ -714,16 +736,16 @@ function makeXlsx(rows){
 /* report pdf + LINE */
 const CATL={village:'หมู่บ้าน',condo:'คอนโด',consult:'ที่ปรึกษาโครงการ'};
 function rptFilterText(){const f=$('rf').value,t=$('rt').value,st=$('rs').value,ct=$('rc').value;
-  return 'วันที่ส่ง: '+((f||t)?(f?be(f):'เริ่มต้น')+' – '+(t?be(t):'ปัจจุบัน'):'ทั้งหมด')+'  |  สถานะ: '+(st==='sent'?'ส่งแล้ว':st==='draft'?'ร่าง':'ทั้งหมด')+'  |  ประเภท: '+(ct?CATL[ct]:'ทั้งหมด')}
+  return 'วันที่ส่ง: '+((f||t)?(f?be(f):'เริ่มต้น')+' – '+(t?be(t):'ปัจจุบัน'):'ทั้งหมด')+'  |  สถานะ: '+({sent:'ส่งแล้ว',won:'ได้รับการจัดจ้างแล้ว',wait:'ส่งแล้ว รอผล',draft:'ร่าง'}[st]||'ทั้งหมด')+'  |  ประเภท: '+(ct?CATL[ct]:'ทั้งหมด')}
 const rptSums=rows=>rows.reduce((a,o)=>{const t=totals(o.q);a.sub+=t.sub;a.wht+=t.wht;a.vat+=t.vat;a.tot+=t.tot;return a},{sub:0,wht:0,vat:0,tot:0});
 async function makeReportPDF(rows){
   const per=15,pages=[];for(let i=0;i<rows.length;i+=per)pages.push(rows.slice(i,i+per));if(!pages.length)pages.push([]);
   const sm=rptSums(rows),ft=rptFilterText(),now=new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
-  const W=[3,9,5.5,23,7.5,8.5,8.5,6.5,8,6.5,7,6.5],H=['ลำดับ','เลขที่เอกสาร','ประเภท','ชื่อโครงการ (ส่งให้)','วันที่ส่ง','ผู้ส่ง','ช่องทาง/ที่ส่ง','สถานะ','ยอดเสนอ','หัก 3%','VAT 7%','ยอดสุทธิ'];
+  const W=[3,8.5,5.5,18,7.5,8.5,8,6.5,7.5,6,6.5,6.5,8],H=['#','เลขที่เอกสาร','ประเภท','ชื่อโครงการ (ส่งให้)','วันที่ส่ง','ผู้ส่ง','ช่องทาง/ที่ส่ง','สถานะ','ยอดเสนอ','หัก 3%','VAT 7%','ยอดสุทธิ','เริ่มงาน'];
   const c='padding:6px 6px;border-bottom:1px solid #dbe6f4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
   const html=pi=>{const last=pi===pages.length-1;
-    const body=pages[pi].map((o,k)=>{const q=o.q,t=totals(q);return `<tr style="${(pi*per+k)%2?'background:#f3f8fe':''}"><td style="${c}text-align:center">${pi*per+k+1}</td><td style="${c}">${esc(q.docNo)}</td><td style="${c}text-align:center">${CATL[q.cat]||''}</td><td style="${c}font-weight:600">${esc(q.project)}</td><td style="${c}text-align:center">${be(o.sd)}</td><td style="${c}">${esc(sender(q))}</td><td style="${c}">${esc(q.sentTo||'')}</td><td style="${c}text-align:center;color:${q.status==='sent'?'#1f8a4c':'#6b7c8d'};font-weight:700">${q.status==='sent'?'ส่งแล้ว':'ร่าง'}</td><td style="${c}text-align:right">${fmt(t.sub)}</td><td style="${c}text-align:right">${t.wht?'-'+fmt(t.wht):'-'}</td><td style="${c}text-align:right">${fmt(t.vat)}</td><td style="${c}text-align:right;font-weight:700">${fmt(t.tot)}</td></tr>`}).join('');
-    const tot=last?`<tr style="background:#e3eefb;font-weight:700"><td colspan="8" style="${c}text-align:right">รวมทั้งหมด ${rows.length} รายการ</td><td style="${c}text-align:right">${fmt(sm.sub)}</td><td style="${c}text-align:right">-${fmt(sm.wht)}</td><td style="${c}text-align:right">${fmt(sm.vat)}</td><td style="${c}text-align:right">${fmt(sm.tot)}</td></tr>`:'';
+    const body=pages[pi].map((o,k)=>{const q=o.q,t=totals(q);return `<tr style="${(pi*per+k)%2?'background:#f3f8fe':''}"><td style="${c}text-align:center">${pi*per+k+1}</td><td style="${c}">${esc(q.docNo)}</td><td style="${c}text-align:center">${CATL[q.cat]||''}</td><td style="${c}font-weight:600">${esc(q.project)}</td><td style="${c}text-align:center">${be(o.sd)}</td><td style="${c}">${esc(sender(q))}</td><td style="${c}">${esc(q.sentTo||'')}</td><td style="${c}text-align:center;color:${q.status==='sent'?'#1f8a4c':'#6b7c8d'};font-weight:700">${q.status==='sent'?'ส่งแล้ว':'ร่าง'}</td><td style="${c}text-align:right">${fmt(t.sub)}</td><td style="${c}text-align:right">${t.wht?'-'+fmt(t.wht):'-'}</td><td style="${c}text-align:right">${fmt(t.vat)}</td><td style="${c}text-align:right;font-weight:700">${fmt(t.tot)}</td><td style="${c}text-align:center;color:#1f8a4c;font-weight:700">${won(q)?(be(q.hireStart)||'จัดจ้างแล้ว'):''}</td></tr>`}).join('');
+    const tot=last?`<tr style="background:#e3eefb;font-weight:700"><td colspan="8" style="${c}text-align:right">รวมทั้งหมด ${rows.length} รายการ</td><td style="${c}text-align:right">${fmt(sm.sub)}</td><td style="${c}text-align:right">-${fmt(sm.wht)}</td><td style="${c}text-align:right">${fmt(sm.vat)}</td><td style="${c}text-align:right">${fmt(sm.tot)}</td><td style="${c}text-align:center">ได้งาน ${rows.filter(o=>won(o.q)).length}</td></tr>`:'';
     return `<div style="width:1123px;height:794px;box-sizing:border-box;padding:30px 36px;background:#fff;color:#12305f;font-family:'IBM Plex Sans Thai',Sarabun,Tahoma,sans-serif;position:relative">
 <div style="display:flex;align-items:center;gap:16px;border-bottom:3px solid #1a63c8;padding-bottom:10px"><img src="${LOGO}" style="height:54px"><div style="flex:1"><div style="font:700 26px Prompt,sans-serif">รายงานการส่งใบเสนอราคา</div><div style="font-size:13px;color:#4a6590">${esc(ft)}</div></div><div style="text-align:right;font-size:12px;color:#4a6590">จัดทำเมื่อ ${now}${SESS?'<br>โดย '+esc(SESS.name):''}</div></div>
 <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;font-size:12.5px"><colgroup>${W.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><tr style="background:#1f5f93;color:#fff;font-weight:700;text-align:center">${H.map(h=>`<td style="${c}">${h}</td>`).join('')}</tr>${body}${tot}</table>
@@ -758,7 +780,7 @@ async function doReport(kind,mode,btn){
   finally{btn.disabled=false;btn.innerHTML=old}}
 function lineText(){const r=rptRows();if(!r.length)return null;const sm=rptSums(r);
   const L=['📊 สรุปใบเสนอราคา MDM',rptFilterText(),'รวม '+r.length+' รายการ · ยอดสุทธิ '+fmt(sm.tot)+' บาท/เดือน',''];
-  r.slice(0,15).forEach((o,i)=>{const q=o.q,w=sender(q);L.push((i+1)+') '+q.docNo+' '+(q.project||'-')+' — '+fmt(totals(q).tot)+' บาท'+(o.sd?' (ส่ง '+be(o.sd)+')':'')+(w?' โดย '+w:''))});
+  r.slice(0,15).forEach((o,i)=>{const q=o.q,w=sender(q);L.push((i+1)+') '+q.docNo+' '+(q.project||'-')+' — '+fmt(totals(q).tot)+' บาท'+(o.sd?' (ส่ง '+be(o.sd)+')':'')+(w?' โดย '+w:'')+(won(q)?' ✅ จัดจ้างแล้ว'+(q.hireStart?' เริ่มงาน '+be(q.hireStart):''):''))});
   if(r.length>15)L.push('…และอีก '+(r.length-15)+' รายการ');return L.join('\n')}
 /* activity log */
 const LE={};
@@ -866,11 +888,16 @@ $('date').addEventListener('change',e=>{const m=/^PM\.(\d+)-(\d+)$/.exec(cur.doc
 $('items').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null)return;const f=t.dataset.f;
   if(f==='free'||f==='lump'){const it=cur.items[i];it[f]=t.checked;if(t.checked)it[f==='free'?'lump':'free']=false;renderItems()}else cur.items[i][f]=t.value;touch()});
 $('items').addEventListener('click',e=>{const r=e.target.dataset.rm;if(r!=null){cur.items.splice(r,1);renderItems();touch()}});
+$('edhire').addEventListener('change',e=>{const k=e.target.dataset.h;if(!k)return;setHire(cur,k,k==='hired'?e.target.checked:e.target.value);if(k==='hired')$('edhire').innerHTML=hireBox(cur);showSent()});
 $('wht').addEventListener('change',e=>{cur.wht=e.target.checked;touch()});
 $('addItem').onclick=()=>{cur.items.push({name:'',qty:1,price:0,free:false});renderItems();touch()};
 $('hq').addEventListener('input',renderHome);
 $('tabs').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){filter=f;renderHome()}});
-$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const q=Q.find(x=>x.id===c.dataset.id),a=e.target.dataset.a;
+$('cards').addEventListener('change',e=>{const k=e.target.dataset.h,c=e.target.closest('.card');if(!k||!c)return;const q=Q.find(x=>x.id===c.dataset.id);if(!q)return;
+  if(k==='hired'){setHire(q,k,e.target.checked);renderHome();if(q.hired&&!q.hireStart){const d=document.querySelector('.card[data-id="'+q.id+'"] [data-h=hireStart]');if(d)d.focus()}}
+  else if(setHire(q,k,e.target.value)){hirePend=true;if(q.hireStart)toast('บันทึกวันที่เริ่มงานแล้ว ✓')}});
+$('cards').addEventListener('focusout',()=>setTimeout(()=>{if(hirePend&&!hireBusy()&&document.body.dataset.v==='home'){hirePend=false;renderHome()}},150));
+$('cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('.hire'))return;const q=Q.find(x=>x.id===c.dataset.id),a=e.target.dataset.a;
   if(a==='dup'){openQ(dupQ(q))}else if(a==='del'){arm(e.target,()=>{delQ(q);renderHome();toast('ลบเอกสารแล้ว')})}else openQ(q)});
 const mk=async cat=>{if(!await needSettings())return;const q=blank(cat);if(SESS)q.by=SESS.name;Q.push(q);persist(q);LE[q.id]=Date.now();logAct('สร้างเอกสาร',q);openQ(q);$('project').focus()};
 $('newV').onclick=()=>mk('village');$('newC').onclick=()=>mk('condo');$('newK').onclick=()=>mk('consult');
@@ -941,7 +968,7 @@ $('shx').onclick=()=>$('shdlg').classList.remove('on');
 
 $('hist').addEventListener('toggle',()=>{if($('hist').open)loadHist()});
 $('acts').addEventListener('toggle',()=>{if($('acts').open)loadActs()});
-$('lver').textContent='เวอร์ชัน 25 ธ.ค. 2569 (5) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
+$('lver').textContent='เวอร์ชัน 25 ธ.ค. 2569 (6) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
 /* ติดตั้งแอป */
 let instEv=null;
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
