@@ -931,7 +931,8 @@ async function makePDF(){
     const pgs=host.querySelectorAll('.page');
     for(let i=0;i<pgs.length;i++){
       pgs[i].style.margin='0';pgs[i].style.boxShadow='none';
-      const c=await html2canvas(pgs[i],{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false});
+      const o={scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},me=pgs[i];if(me.classList.contains('kp'))o.ignoreElements=e=>(e.parentElement===document.body&&e!==host)||(e.parentElement===host&&e!==me);
+      const c=await html2canvas(me,o);
       if(i)pdf.addPage();
       pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
     }
