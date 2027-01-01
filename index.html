@@ -1263,8 +1263,11 @@ const kFee=k=>k.rows.reduce((a,r)=>a+(+r.amt||0),0);
 function newContract(q){const d=today(),last=Q.map(x=>x.contract).filter(c=>c&&c.coreg).sort((a,b)=>(b.upd||0)-(a.upd||0))[0],w=(CONTACTS[0]||'').replace(/[\d\-\s]+$/,'').replace(/^คุณ/,'นาย');
   return{no:nextKNo(d),date:d,pj:q.project||'',reg:'',addr:'',chair:'',com2:'',wit1:'',resNo:'',resDate:'',start:q.hireStart||'',mon:12,wdays:'',wtime:'',woff:'',hol:14,sick:'',rows:kRows(q),staff:kStaff(q),bill:25,pay:15,coreg:last?last.coreg:'',wit2:w,by:SESS?SESS.name:'',upd:Date.now()}}
 const KF={no:'เลขที่สัญญา',date:'วันที่ทำสัญญา',pj:'ชื่อหมู่บ้าน',reg:'ทะเบียนนิติบุคคลหมู่บ้าน',addr:'ที่ตั้งสำนักงานนิติ',chair:'ชื่อประธานกรรมการ',com2:'ชื่อกรรมการ',wit1:'พยานฝ่ายผู้ว่าจ้าง',resNo:'มติที่ประชุมครั้งที่',resDate:'วันที่ประชุม',start:'วันเริ่มสัญญา',wdays:'วันทำงานปกติ',wtime:'เวลาทำงานปกติ',woff:'วันหยุดประจำสัปดาห์',sick:'จำนวนวันลา/ขาดงานที่ต้องส่งคนแทน',coreg:'ทะเบียนนิติบุคคลของ MDM',wit2:'พยานฝ่ายผู้รับจ้าง'};
-function kVals(k){const D=n=>'.'.repeat(n),v=(x,n)=>String(x??'').trim()||D(n);
+function kVals(k){const D=n=>'.'.repeat(n),v=(x,n)=>String(x??'').replace(/\s+/g,' ').trim()||D(n);
   return{pj:v(k.pj,40),reg:v(k.reg,36),chair:v(k.chair,32),addr:v(k.addr,70),coreg:v(k.coreg,36),resNo:v(k.resNo,20),resDate:thLong(k.resDate,28),wdays:v(k.wdays,60),wtime:v(k.wtime,60),woff:v(k.woff,54),hol:v(k.hol,6),sick:v(k.sick,8),staff:v(k.staff,6),bill:v(k.bill,6),pay:v(k.pay,6),fee:fmt(kFee(k)),mon:v(k.mon,6),start:thLong(k.start),end:thLong(kEnd(k))}}
+/* กันคำสำคัญขาดกลางบรรทัด (ตัวเชื่อมมองไม่เห็น ไม่เปลี่ยนข้อความ) */
+const KW='ผู้|ว่า|จ้าง ผู้|รับ|จ้าง คู่|สัญญา ผู้|ควบคุม ผู้|ประมวล|ผล ผู้|จัดการ ผู้|พัก|อาศัย ผู้|แทน ผู้|มี|อำนาจ ผู้|มา|ติดต่อ ผู้|รับเหมา ผู้|รับ|ผิดชอบ ผู้|ดำเนิน|การ ผู้|ที่ เลข|ที่ วัน|ที่ หน้า|ที่ เจ้า|หน้า|ที่ ข้อ|พิพาท ข้อ|ตกลง ข้อ|บังคับ ข้อ|ความ ข้อ|สัญญา ข้อ|มูล ข้อ|บกพร่อง ข้อ|เท็จ|จริง ต่อ|ไป ต่อ|อายุ ถัด|ไป จัด|สรรฯ จัด|สรร นิติ|บุคคล คณะ|กรรมการ มติ|ที่|ประชุม ส่วน|กลาง ส่วน|บุคคล ส่วน|ตัว เปิด|เผย ชัก|ช้า ล่า|ช้า ล่วง|หน้า ก่อน|หน้า ค่า|บริการ ค่า|จ้าง ค่า|เสีย|หาย ความ|เสีย|หาย ความ|ปลอดภัย ความ|สะอาด ความ|สะดวก ความ|ลับ ความ|ยินยอม ความ|เห็น|ชอบ ความ|จริง ความ|บกพร่อง ความ|รับผิด ลาย|ลักษณ์|อักษร ลาย|มือ|ชื่อ เหตุ|สุด|วิสัย กฎ|หมาย มอบ|หมาย รับ|มอบ|หมาย ปฏิบัติ|งาน ปฏิบัติ|การ พนัก|งาน ประสาน|งาน หน่วย|งาน สำนัก|งาน ราย|งาน บริหาร|งาน ระยะ|เวลา ตลอด|เวลา สิ้น|สุด นับ|แต่ นับ|จาก เว้น|แต่ ได้|รับ บอก|เลิก แจ้ง|เตือน ทด|แทน กำหนด|การ ชด|ใช้ ผิด|นัด หลัก|ฐาน เหมาะ|สม ขึ้น|จริง ใช้|บังคับ ไกล่|เกลี่ย แนบ|ท้าย ทั้ง|สอง|ฝ่าย ฝ่าย|หนึ่ง อีก|ฝ่าย อย่าง|ไร|ก็ตาม ทุจริต ทรัพย์|สิน บัตร|ประจำ|ตัว ขอบ|เขต เขต|อำนาจ ตัว|ชี้|วัด มวล|ชน|สัมพันธ์'.split(' ').map(w=>[w.replace(/\|/g,''),w.replace(/\|/g,'\u2060')]).sort((a,b)=>b[0].length-a[0].length),KM=new Map(KW),KR=new RegExp(KW.map(w=>w[0]).join('|'),'g');
+const kJoin=t=>t.replace(KR,m=>KM.get(m)).replace(/(\d) (วัน|เดือน|อัตรา|บาท|ครั้ง|ชั่วโมง)/g,'$1\u00a0$2').replace(/พ\.ศ\. (?=\d)/g,'พ.ศ.\u00a0').replace(/ ๆ/g,'\u00a0ๆ');
 const kFill=(t,v)=>t.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m);
 function kBlocks(k){const v=kVals(k);return[['t','สัญญาจ้างบริหารและจัดการนิติบุคคลหมู่บ้านจัดสรร'],['t',v.pj],['r','สัญญาจ้างเลขที่ : '+(k.no||'.'.repeat(20))],['r','วันที่ทำสัญญา: '+thLong(k.date)],...KT.map(([t,x])=>[t,kFill(x,v)]),['sig','']]}
 const kName=(n,d)=>'('+(String(n||'').trim()||'.'.repeat(d||40))+')';
@@ -1272,7 +1275,7 @@ const kSig=k=>[[['ผู้ว่าจ้าง',kName(k.chair),'ประธ�
 function kEl(b,k){const e=document.createElement(b[0]==='tbl'||b[0]==='sig'?'div':'p');e.className='k-'+b[0];
   if(b[0]==='tbl')e.innerHTML='<table><tr><th>ลำดับ</th><th class="l">รายการ</th><th class="n">บาท/เดือน</th></tr>'+k.rows.map((r,i)=>`<tr><td class="c">${i+1}</td><td>${esc(r.name)}</td><td class="n">${+r.amt?fmt(r.amt):'-'}</td></tr>`).join('')+`<tr class="s"><td></td><td>รวม (ยังไม่รวมภาษีมูลค่าเพิ่ม)</td><td class="n">${fmt(kFee(k))}</td></tr></table>`;
   else if(b[0]==='sig')e.innerHTML='<div class="sg"><b>ฝ่ายผู้ว่าจ้าง</b><b>ฝ่ายผู้รับจ้าง</b>'+kSig(k).map(r=>r.map(c=>c?`<div>ลงชื่อ ...................... ${c[0]}<br>${esc(c[1])}${c[2]?'<br>'+c[2]:''}</div>`:'<div></div>').join('')).join('')+'</div>';
-  else e.textContent=b[1];return e}
+  else e.textContent=b[0]==='t'?b[1]:kJoin(b[1]);return e}
 /* จัดหน้า A4: ตัดข้ามหน้าเฉพาะที่ขึ้นบรรทัดใหม่ หัวข้อไม่ค้างท้ายหน้า */
 function kPaginate(k){const host=document.createElement('div');host.style.cssText='position:fixed;left:-3000px;top:0;width:210mm;visibility:hidden;zoom:1';document.body.appendChild(host);
   const pages=[];let bd;const nw=()=>{const p=document.createElement('div');p.className='page kp';p.style.backgroundImage='url('+KLET+')';p.innerHTML='<div class="kb"></div><div class="kn"></div>';host.appendChild(p);pages.push(p);bd=p.firstChild};
@@ -1362,7 +1365,7 @@ $('shx').onclick=()=>$('shdlg').classList.remove('on');
 
 $('hist').addEventListener('toggle',()=>{if($('hist').open)loadHist()});
 $('acts').addEventListener('toggle',()=>{if($('acts').open)loadActs()});
-$('lver').textContent='เวอร์ชัน 1 ม.ค. 2570 (14) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
+$('lver').textContent='เวอร์ชัน 1 ม.ค. 2570 (15) · ฐานข้อมูล MDM-Quote ('+(((window.APP_CONFIG||{}).url||'').match(/\/\/(\w{4})/)||[])[1]+')';
 /* ติดตั้งแอป */
 let instEv=null;
 const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
